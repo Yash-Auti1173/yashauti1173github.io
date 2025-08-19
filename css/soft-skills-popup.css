@@ -1,0 +1,130 @@
+/* Soft Skills Pop-up Animation Styles */
+.skill-popup {
+    position: relative;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.skill-popup:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.skill-popup .popup-content {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50) scale(0);
+    background: #fff;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    min-width: 200px;
+    opacity: 0;
+    transition: all 0.3s ease;
+    pointer-events: none;
+}
+
+.skill-popup:hover .popup-content {
+    transform: translateX(-50%) scale(1);
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.skill-popup .popup-content::before {
+    content: '';
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-bottom: 8px solid #fff;
+}
+
+/* Enhanced animation for soft skills */
+.resume-wrap {
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    position: relative;
+    overflow: hidden;
+}
+
+.resume-wrap:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 15px 35px rgba(255, 189, 57, 0.2);
+}
+
+.resume-wrap::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(157, 104, 19, 0.1), transparent);
+    transition: left 0.5s;
+}
+
+.resume-wrap:hover::before {
+    left: 100%;
+}
+
+/* Pop-in animation on scroll */
+@keyframes popIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.8) translateY(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.skill-item {
+    animation: popIn 0.6s ease-out forwards;
+}
+
+/* Staggered animation delays */
+.skill-item:nth-child(1) { animation-delay: 0.1s; }
+.skill-item:nth-child(2) { animation-delay: 0.2s; }
+.skill-item:nth-child(3) { animation-delay: 0.3s; }
+.skill-item:nth-child(4) { animation-delay: 0.4s; }
+.skill-item:nth-child(5) { animation-delay: 0.5s; }
+.skill-item:nth-child(6) { animation-delay: 0.6s; }
+.skill-item:nth-child(7) { animation-delay: 0.7s; }
+.skill-item:nth-child(8) { animation-delay: 0.8s; }
+.skill-item:nth-child(9) { animation-delay: 0.9s; }
+.skill-item:nth-child(10) { animation-delay: 1.0s; }
+
+/* Icon animations */
+.skill-icon {
+    display: inline-block;
+    margin-right: 10px;
+    font-size: 1.2em;
+    transition: transform 0.3s ease;
+}
+
+.skill-item:hover .skill-icon {
+    transform: scale(1.2) rotate(360deg);
+}
+
+/* Pulse effect on hover */
+.skill-item:hover {
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(255, 57, 110, 0.4);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(153, 57, 255, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(3, 82, 29, 0);
+    }
+}

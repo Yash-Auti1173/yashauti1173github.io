@@ -1,0 +1,75 @@
+/* Bubble Animation Styles */
+.bubble-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.bubble {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(1px);
+    animation: float-up var(--duration) ease-in-out infinite;
+    opacity: 0;
+}
+
+.bubble::before {
+    content: '';
+    position: absolute;
+    top: 10%;
+    left: 20%;
+    width: 30%;
+    height: 30%;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    filter: blur(2px);
+}
+
+@keyframes float-up {
+    0% {
+        opacity: 0;
+        transform: translateY(100vh) scale(0);
+    }
+    10% {
+        opacity: 0.4;
+    }
+    50% {
+        opacity: 0.3;
+        transform: translateY(50vh) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-100vh) scale(0.5);
+    }
+}
+
+/* Different bubble sizes and speeds */
+.bubble:nth-child(1) { --size: 20px; --duration: 6s; --delay: 0s; left: 10%; }
+.bubble:nth-child(2) { --size: 40px; --duration: 8s; --delay: 1s; left: 20%; }
+.bubble:nth-child(3) { --size: 30px; --duration: 10s; --delay: 2s; left: 30%; }
+.bubble:nth-child(4) { --size: 50px; --duration: 7s; --delay: 0.5s; left: 40%; }
+.bubble:nth-child(5) { --size: 25px; --duration: 9s; --delay: 1.5s; left: 50%; }
+.bubble:nth-child(6) { --size: 35px; --duration: 11s; --delay: 3s; left: 60%; }
+.bubble:nth-child(7) { --size: 45px; --duration: 8.5s; --delay: 2.5s; left: 70%; }
+.bubble:nth-child(8) { --size: 15px; --duration: 7.5s; --delay: 1s; left: 80%; }
+.bubble:nth-child(9) { --size: 55px; --duration: 12s; --delay: 4s; left: 15%; }
+.bubble:nth-child(10) { --size: 20px; --duration: 9.5s; --delay: 3.5s; left: 85%; }
+
+.bubble {
+    width: var(--size);
+    height: var(--size);
+    animation-delay: var(--delay);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .bubble {
+        display: none;
+    }
+}

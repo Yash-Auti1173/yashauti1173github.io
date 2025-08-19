@@ -1,0 +1,81 @@
+/* Pop Glow Animations for Soft Skills Headings */
+
+/* Keyframes for pop glow effect */
+@keyframes popGlow {
+  0% {
+    transform: scale(1);
+    text-shadow: 0 0 5px rgba(255, 189, 57, 0.3);
+  }
+  50% {
+    transform: scale(1.05);
+    text-shadow: 
+      0 0 10px rgba(255, 189, 57, 0.8),
+      0 0 20px rgba(255, 189, 57, 0.6),
+      0 0 30px rgba(255, 189, 57, 0.4);
+  }
+  100% {
+    transform: scale(1);
+    text-shadow: 0 0 5px rgba(255, 189, 57, 0.3);
+  }
+}
+
+@keyframes glowPulse {
+  0% {
+    text-shadow: 0 0 5px rgba(255, 189, 57, 0.3);
+  }
+  50% {
+    text-shadow: 
+      0 0 10px rgba(255, 189, 57, 0.8),
+      0 0 20px rgba(255, 189, 57, 0.6),
+      0 0 30px rgba(255, 189, 57, 0.4),
+      0 0 40px rgba(255, 189, 57, 0.2);
+  }
+  100% {
+    text-shadow: 0 0 5px rgba(255, 189, 57, 0.3);
+  }
+}
+
+/* Apply animations to soft skills headings */
+.soft-skills-heading {
+  animation: popGlow 2s ease-in-out infinite;
+  display: inline-block;
+  transition: all 0.3s ease;
+}
+
+.soft-skills-heading:hover {
+  animation: glowPulse 1.5s ease-in-out infinite;
+}
+
+/* Specific targeting for soft skills section */
+#resume-section .resume-wrap h2 {
+  position: relative;
+  overflow: hidden;
+}
+
+#resume-section .resume-wrap h2::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 189, 57, 0.4), transparent);
+  transition: left 0.5s;
+}
+
+#resume-section .resume-wrap h2.animate::before {
+  left: 100%;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .soft-skills-heading {
+    font-size: 18px !important;
+  }
+}
+
+@media (max-width: 576px) {
+  .soft-skills-heading {
+    font-size: 16px !important;
+  }
+}
